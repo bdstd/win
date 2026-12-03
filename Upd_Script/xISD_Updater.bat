@@ -17,11 +17,11 @@ call :prepare_xunrar
 :update_info
 set local_ver_path=Version.txt
 
-set upd_ver=20261204.000
+set upd_ver=20261204.001
 set upd_part=3
-set upd_hash1=3f0decd513e81c82986100f985493533ad4d7250
-set upd_hash2=4cc6a45d3646a035dc9d60fc1b5fbe0fd4f1fa73
-set upd_hash3=319693ee759ec0cfe112f7cb36fa2f6648bbabf0
+set upd_hash1=630c9797c92dd37f6c029b8f0f180c9908766bfe
+set upd_hash2=7e76b10e8abcd8df39c7c406d7a28141036670de
+set upd_hash3=203e1473b7297cb1336504d46d1bc912d97f4cf1
 
 REM Sample Update No Part
 REM set upd_ver=20260908.000
