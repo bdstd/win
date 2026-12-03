@@ -1,6 +1,6 @@
 @echo off
 cls
-title iShareDisk Server 20230414 Updater v1.0.5 - By bdstd@2026
+title iShareDisk Server 20230414 Updater v1.0.6 - By bdstd@2026
 
 set xpath=%cd%
 set xurl=https://raw.githubusercontent.com/bdstd/win/main
@@ -10,21 +10,23 @@ set xurl_path=xISD
 call :check_unblock "%~0"
 call :check_uac
 call :check_license
-call :check_crt
+REM call :check_crt
 call :prepare_mklnk
 call :prepare_xunrar
 
 :update_info
 set local_ver_path=Version.txt
 
-set upd_ver=20260916.000
-set upd_part=2
-set upd_hash1=35eb8502b917e06117f2a27c3772f0b58d924370
-set upd_hash2=5a090a368652674e27239cf23b1b0f949dd11dbd
+set upd_ver=20261204.000
+set upd_part=3
+set upd_hash1=3f0decd513e81c82986100f985493533ad4d7250
+set upd_hash2=4cc6a45d3646a035dc9d60fc1b5fbe0fd4f1fa73
+set upd_hash3=319693ee759ec0cfe112f7cb36fa2f6648bbabf0
 
 REM Sample Update No Part
 REM set upd_ver=20260908.000
 REM set upd_hash=bfdba6b5965b8e1a6453ad7f9abfa19a9030779b
+REM set upd_part=
 
 REM Sample Update With Part
 REM set upd_part=2
@@ -79,11 +81,36 @@ taskkill /f /im iSharedisk.exe >nul 2>&1
 taskkill /f /im iShareDiskHelperLauncher.exe >nul 2>&1
 taskkill /f /im iShareDiskHelper.exe >nul 2>&1
 
-:isharedisk_update_files
-xcopy /s /y /f _Temp_Update_\*.* >nul 2>&1
-rd /s /q _Temp_Update_ >nul 2>&1
+:isharedisk_clean_up
+del /s /q _Temp_Custom_ >nul 2>&1
 rd /s /q _Temp_Custom_ >nul 2>&1
+del /s /q _Temp_Fix_ >nul 2>&1
 rd /s /q _Temp_Fix_ >nul 2>&1
+
+REM Old File
+rd /s /q "iShareDiskHelper\HTTP\Altiris" >nul 2>&1
+rd /s /q "iShareDiskHelper\HTTP\winpe" >nul 2>&1
+if exist "iShareDiskHelper\TFTP\newip.ipxe" rd /s /q "iShareDiskHelper\TFTP" >nul 2>&1
+rd /s /q "iShareDiskHelper\Tools" >nul 2>&1
+rd /s /q "iShareDiskHelper\_Custom_Key_SecureBoot" >nul 2>&1
+rd /s /q "iShareDiskHelper\_Standard_SecureBoot" >nul 2>&1
+del /q "iShareDiskHelper\_standard_secureboot_disabler.bat" >nul 2>&1
+del /q "iShareDiskHelper\_standard_secureboot_enabler.bat" >nul 2>&1
+
+REM Old File ExtF
+rd /s /q "iShareDiskExtF\_CCBoot_Additional_Options_" >nul 2>&1
+rd /s /q "iShareDiskExtF\_CCU_Additional_Options_" >nul 2>&1
+rd /s /q "iShareDiskExtF\_iShareDisk_Additional_Options_" >nul 2>&1
+rd /s /q "iShareDiskExtF\_Mounted_Image_Tools_" >nul 2>&1
+rd /s /q "iShareDiskExtF\_Tools_" >nul 2>&1
+del /q "iShareDiskExtF\CCU_Additional_Options.enc" >nul 2>&1
+del /q "iShareDiskExtF\CCBoot_Additional_Options.enc" >nul 2>&1
+del /q "iShareDiskExtF\Changelog.txt" >nul 2>&1
+del /q "iShareDiskExtF\z_Update.bat" >nul 2>&1
+ 
+xcopy /c /e /y /f _Temp_Update_\*.* >nul 2>&1
+del /s /q _Temp_Update_ >nul 2>&1
+rd /s /q _Temp_Update_ >nul 2>&1
 
 :isharedisk_begin
 sc query iShareDiskService | find /i "iShareDiskService" >nul || ( start "" _install_or_repair.bat & goto update_done )
@@ -109,6 +136,10 @@ start "" iShareAdmin.exe --boot
 start /min iShareDiskHelper\_register_service.bat
 start /min iShareDiskExtFLauncher_Register.bat
 REM ========================== End Of iShareDisk Update Section
+
+:clean_update_flag
+del /q ".rollbac*" >nul 2>&1
+del /q ".beta" >nul 2>&1
 
 goto update_done
 
