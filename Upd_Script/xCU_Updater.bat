@@ -33,6 +33,7 @@ echo [+] 1001 = 2025 SP43 (Recommended)
 echo.
 echo Cloud Update Beta Version:
 echo [+] 9001 = 2026 SP23
+echo [+] 9002 = 2026 SP30
 echo.
 set /p c_variant=Input Variant Number And Press Enter = 
 
@@ -41,6 +42,9 @@ if %c_variant%==1001 set variant_sha1=6b976dcdf755f2ae7fe503a5dccf412cdafa57bb
 
 REM 2. 2026 SP23 (Beta)
 if %c_variant%==9001 set variant_sha1=12a7001299ecdb31dafe26edd977e8706d9c5fff
+
+REM 2. 2026 SP23 (Beta)
+if %c_variant%==9002 set variant_sha1=83c69b2457081f1303d581b6903a53c80351e3eb
 
 :check_variant
 REM Stable
@@ -62,6 +66,17 @@ if %variant_sha1%==6b976dcdf755f2ae7fe503a5dccf412cdafa57bb (
 )
 
 REM Beta
+if %variant_sha1%==83c69b2457081f1303d581b6903a53c80351e3eb (
+	set variant=Cloud Update 2026 SP30
+	set upd_fname=2026_30
+	set next_script=Apply_Or_Restore_Jamu.bat
+
+	set upd_ver=20261212.000
+	set upd_part=2
+	set upd_hash1=7129c641c868387efdcacb91d2076b54d2f67593
+	set upd_hash2=25dd4e0a904757d35ec71c8b53cd28e3e6e60771
+)
+
 if %variant_sha1%==12a7001299ecdb31dafe26edd977e8706d9c5fff (
 	set variant=Cloud Update 2026 SP23
 	set upd_fname=2026_23
