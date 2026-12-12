@@ -40,10 +40,10 @@ set /p c_variant=Input Variant Number And Press Enter =
 REM 2025 SP43
 if %c_variant%==1001 set variant_sha1=6b976dcdf755f2ae7fe503a5dccf412cdafa57bb
 
-REM 2. 2026 SP23 (Beta)
+REM 2026 SP23 (Beta)
 if %c_variant%==9001 set variant_sha1=12a7001299ecdb31dafe26edd977e8706d9c5fff
 
-REM 2. 2026 SP23 (Beta)
+REM 2026 SP30 (Beta)
 if %c_variant%==9002 set variant_sha1=83c69b2457081f1303d581b6903a53c80351e3eb
 
 :check_variant
