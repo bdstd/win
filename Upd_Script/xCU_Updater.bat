@@ -40,13 +40,14 @@ set /p c_variant=Input Variant Number And Press Enter =
 REM 2025 SP43
 if %c_variant%==1001 set variant_sha1=6b976dcdf755f2ae7fe503a5dccf412cdafa57bb
 
-REM 2026 SP23 (Beta)
+REM 2. 2026 SP23 (Beta)
 if %c_variant%==9001 set variant_sha1=12a7001299ecdb31dafe26edd977e8706d9c5fff
 
-REM 2026 SP30 (Beta)
+REM 2. 2026 SP23 (Beta)
 if %c_variant%==9002 set variant_sha1=83c69b2457081f1303d581b6903a53c80351e3eb
 
 :check_variant
+
 REM Stable
 if %variant_sha1%==6b976dcdf755f2ae7fe503a5dccf412cdafa57bb (
 	set variant=Cloud Update 2025 SP43
@@ -65,32 +66,41 @@ if %variant_sha1%==6b976dcdf755f2ae7fe503a5dccf412cdafa57bb (
 	)
 )
 
-REM Beta
+REM 2026 SP30
 if %variant_sha1%==83c69b2457081f1303d581b6903a53c80351e3eb (
 	set variant=Cloud Update 2026 SP30
 	set upd_fname=2026_30
 	set next_script=Apply_Or_Restore_Jamu.bat
-
-	set upd_ver=20261212.000
+	
+	set upd_ver=20261212.001
 	set upd_part=2
-	set upd_hash1=7129c641c868387efdcacb91d2076b54d2f67593
-	set upd_hash2=25dd4e0a904757d35ec71c8b53cd28e3e6e60771
+	set upd_hash1=586572d024caa1b0277c2737fb5c8ade2ab946ad
+	set upd_hash2=6e977294cefc7aaef7c698c92e4320a19b939068
+
+	if exist .rollback_20261212.000 (
+		set upd_ver=20261212.000
+		set upd_part=2
+		set upd_hash1=7129c641c868387efdcacb91d2076b54d2f67593
+		set upd_hash2=25dd4e0a904757d35ec71c8b53cd28e3e6e60771
+	)
 )
 
+REM 2026 SP23
 if %variant_sha1%==12a7001299ecdb31dafe26edd977e8706d9c5fff (
 	set variant=Cloud Update 2026 SP23
 	set upd_fname=2026_23
 	set next_script=Apply_Or_Restore_Jamu.bat
 	
-	set upd_ver=20261106.000
+	set upd_ver=20261106.001
 	set upd_part=2
-	set upd_hash1=3290580bc7bd5dcb7a30f9a2497f2b48e2411db2
-	set upd_hash2=d4dc5e55984f74c009135549a039d42218b41844
-
-	if exist .rollback_20260927.000 (
-		set upd_ver=20260927.000
-		set upd_hash=44ef46c4161e7e8bbd9c135470dfa616f7c8204a
-		set upd_part=
+	set upd_hash1=c3ad678a42ecbe71266dee26f5013b77beb4fa52
+	set upd_hash2=560f4b2316f5dd06edb7851b994eb0d2bf5389b9
+	
+	if exist .rollback_20261106.000 (
+		set upd_ver=20261106.000
+		set upd_part=2
+		set upd_hash1=3290580bc7bd5dcb7a30f9a2497f2b48e2411db2
+		set upd_hash2=d4dc5e55984f74c009135549a039d42218b41844
 	)
 )
 
