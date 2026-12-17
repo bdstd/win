@@ -22,6 +22,13 @@ set upd_part=2
 set upd_hash1=24f080f4fbbc4c1e3365ccc8396120743af2618e
 set upd_hash2=ab24860954ffa098ed6467624577cb6520bb4f2a
 
+if exist .beta (
+	set upd_ver=20261217.000
+	set upd_part=2
+	set upd_hash1=24fa697575470744a909b6fbdc21c611831b7cd1
+	set upd_hash2=51c6c9ba13ba9c0ab2c9afc638903c17919af2b3
+)
+
 if exist .rollback_20261105.000 (
 	set upd_ver=20261105.000
 	set upd_part=2
