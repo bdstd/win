@@ -23,18 +23,19 @@ set upd_hash1=24f080f4fbbc4c1e3365ccc8396120743af2618e
 set upd_hash2=ab24860954ffa098ed6467624577cb6520bb4f2a
 
 if exist .beta (
+	set upd_ver=20261219.000
+	set upd_part=2
+	set upd_hash1=44ab699357859c763e7118c0b61ce615538997aa
+	set upd_hash2=62d049dc975cb4fddf47b777631d1f8153251833
+)
+
+if exist .beta_20261217.000 (
 	set upd_ver=20261217.000
 	set upd_part=2
 	set upd_hash1=24fa697575470744a909b6fbdc21c611831b7cd1
 	set upd_hash2=51c6c9ba13ba9c0ab2c9afc638903c17919af2b3
 )
 
-if exist .rollback_20261105.000 (
-	set upd_ver=20261105.000
-	set upd_part=2
-	set upd_hash1=4b49feb20c9a09138e6bbb7e72c6875c01875dac
-	set upd_hash2=15684b13aaf8a5db025871b96771c429d19d844e
-)
 if exist .rollback_20260829.003 (
 	set upd_ver=20260829.003
 	set upd_hash=8432e9c44cf4f8d516fb3fd9336c5869f2cf13a6
@@ -160,7 +161,7 @@ if exist Changelog.txt start "" notepad.exe Changelog.txt
 
 :clean_update_flag
 del /q ".rollbac*" >nul 2>&1
-del /q ".beta" >nul 2>&1
+REM del /q ".beta" >nul 2>&1
 REM ========================== End Of CCBoot Update Section
 
 goto update_done
