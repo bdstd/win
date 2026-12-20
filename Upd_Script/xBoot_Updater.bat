@@ -17,12 +17,19 @@ call :prepare_xunrar
 :update_info
 set local_ver_path=Version.txt
 
-set upd_ver=20261112.000
+set upd_ver=20261220.000
 set upd_part=2
-set upd_hash1=24f080f4fbbc4c1e3365ccc8396120743af2618e
-set upd_hash2=ab24860954ffa098ed6467624577cb6520bb4f2a
+set upd_hash1=8b54178771995e5233840c293f121107fb96afc3
+set upd_hash2=1e3edc478c9f04cf94e68dedd9e4d0a9b5c67a56
 
 if exist .beta (
+	set upd_ver=20261220.000.Beta
+	set upd_part=2
+	set upd_hash1=c8774b225e66722b839dd37c3142762beb3d76cb
+	set upd_hash2=ec6de35b2bf540e6587887d9cfcb275d80d794d8
+)
+
+if exist .beta_20261219.000 (
 	set upd_ver=20261219.000
 	set upd_part=2
 	set upd_hash1=44ab699357859c763e7118c0b61ce615538997aa
@@ -34,6 +41,13 @@ if exist .beta_20261217.000 (
 	set upd_part=2
 	set upd_hash1=24fa697575470744a909b6fbdc21c611831b7cd1
 	set upd_hash2=51c6c9ba13ba9c0ab2c9afc638903c17919af2b3
+)
+
+if exist .rollback_20261112.000 (
+	set upd_ver=20261112.000
+	set upd_part=2
+	set upd_hash1=24f080f4fbbc4c1e3365ccc8396120743af2618e
+	set upd_hash2=ab24860954ffa098ed6467624577cb6520bb4f2a
 )
 
 if exist .rollback_20260829.003 (
