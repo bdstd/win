@@ -72,10 +72,17 @@ if %variant_sha1%==83c69b2457081f1303d581b6903a53c80351e3eb (
 	set upd_fname=2026_30
 	set next_script=Apply_Or_Restore_Jamu.bat
 	
-	set upd_ver=20261212.001
+	set upd_ver=20261221.000
 	set upd_part=2
-	set upd_hash1=586572d024caa1b0277c2737fb5c8ade2ab946ad
-	set upd_hash2=6e977294cefc7aaef7c698c92e4320a19b939068
+	set upd_hash1=1d447487c90ee02f2374982918372ef57169a9ee
+	set upd_hash2=d3984228a4aefc0ade525306f33229084fedd6b0
+	
+	if exist .rollback_20261212.001 (
+		set upd_ver=20261212.001
+		set upd_part=2
+		set upd_hash1=586572d024caa1b0277c2737fb5c8ade2ab946ad
+		set upd_hash2=6e977294cefc7aaef7c698c92e4320a19b939068
+	)
 
 	if exist .rollback_20261212.000 (
 		set upd_ver=20261212.000
